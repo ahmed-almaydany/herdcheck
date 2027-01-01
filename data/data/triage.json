@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "disclaimer_ar": "أداة تعليمية للفرز السريع فقط. مش تشخيص ومش بديل عن الطبيب البيطري.",
+    "disclaimer_en": "Educational triage aid only. Not a diagnosis and not a substitute for a veterinarian."
+  },
+  "symptoms": [
+    {"id":"s1","ar":"حرارة عالية (أكتر من 40°م)","en":"High fever (>40C)","group":"general","sev":3,"crit":true},
+    {"id":"s2","ar":"رفض الأكل تمامًا","en":"Refuses all food","group":"general","sev":2,"crit":false},
+    {"id":"s3","ar":"وقوف منفصل عن القطيع","en":"Stands apart from herd","group":"general","sev":1,"crit":false},
+    {"id":"s4","ar":"نهجان وسرعة تنفس","en":"Laboured or fast breathing","group":"resp","sev":3,"crit":true},
+    {"id":"s5","ar":"كحة","en":"Cough","group":"resp","sev":2,"crit":false},
+    {"id":"s6","ar":"إفرازات من الأنف","en":"Nasal discharge","group":"resp","sev":1,"crit":false},
+    {"id":"s7","ar":"إسهال مائي","en":"Watery diarrhoea","group":"digest","sev":2,"crit":false},
+    {"id":"s8","ar":"إسهال فيه دم","en":"Bloody diarrhoea","group":"digest","sev":3,"crit":true},
+    {"id":"s9","ar":"انتفاخ شديد في الجنب الشمال","en":"Severe left flank bloat","group":"digest","sev":3,"crit":true},
+    {"id":"s10","ar":"سيلان لعاب غزير","en":"Heavy drooling","group":"digest","sev":2,"crit":false},
+    {"id":"s11","ar":"تقرحات في الفم أو اللسان","en":"Mouth or tongue ulcers","group":"digest","sev":3,"crit":true},
+    {"id":"s12","ar":"عرج أو رفض الوقوف","en":"Lameness or unwillingness to stand","group":"limb","sev":2,"crit":false},
+    {"id":"s13","ar":"تورم أو سخونة في القدم","en":"Swollen or hot foot","group":"limb","sev":2,"crit":false},
+    {"id":"s14","ar":"الضرع ساخن أو متورم","en":"Hot or swollen udder","group":"udder","sev":2,"crit":false},
+    {"id":"s15","ar":"لبن متغير (كتل أو دم أو لون)","en":"Abnormal milk (clots, blood, colour)","group":"udder","sev":2,"crit":false},
+    {"id":"s16","ar":"استلقاء على الجنب ومش قادر يقوم","en":"Down on side, cannot rise","group":"neuro","sev":3,"crit":true},
+    {"id":"s17","ar":"رجفة أو تشنجات","en":"Tremors or convulsions","group":"neuro","sev":3,"crit":true},
+    {"id":"s18","ar":"لف ودوران أو وقوف بجسم مائل","en":"Circling or head tilt","group":"neuro","sev":3,"crit":true},
+    {"id":"s19","ar":"عمى مفاجئ","en":"Sudden blindness","group":"neuro","sev":3,"crit":true},
+    {"id":"s20","ar":"إجهاض أو ولادة مبكرة","en":"Abortion or premature birth","group":"repro","sev":3,"crit":true},
+    {"id":"s21","ar":"إفرازات مهبلية كريهة","en":"Foul vaginal discharge","group":"repro","sev":3,"crit":true},
+    {"id":"s22","ar":"التهاب أو تقرح في العين","en":"Eye inflammation or ulcer","group":"skin","sev":2,"crit":false},
+    {"id":"s23","ar":"تساقط شعر أو قشور جلدية","en":"Hair loss or skin crusts","group":"skin","sev":1,"crit":false},
+    {"id":"s24","ar":"فقدان وزن واضح","en":"Visible weight loss","group":"general","sev":2,"crit":false},
+    {"id":"s25","ar":"إجهاد حراري (نهجان + لعاب + وقوف في الظل)","en":"Heat stress signs","group":"general","sev":2,"crit":false},
+    {"id":"s26","ar":"ضعف عام وعدم قدرة على الوقوف","en":"General weakness, unable to stand","group":"general","sev":3,"crit":true}
+  ],
+  "conditions": [
+    {"id":"c1","ar":"حمى قلاعية (FMD) - اشتباه","en":"Foot-and-mouth disease (suspect)","match":["s10","s11","s1","s12","s2"],"min":2,"urgency":"red"},
+    {"id":"c2","ar":"التهاب رئوي","en":"Pneumonia","match":["s4","s5","s1","s6","s2"],"min":2,"urgency":"red"},
+    {"id":"c3","ar":"انتفاخ حاد","en":"Acute bloat","match":["s9","s2","s4"],"min":1,"urgency":"red"},
+    {"id":"c4","ar":"التهاب ضرع","en":"Mastitis","match":["s14","s15","s1","s2"],"min":2,"urgency":"amber"},
+    {"id":"c5","ar":"التهاب معوي / إسهال","en":"Enteritis / diarrhoea","match":["s7","s8","s2","s24"],"min":2,"urgency":"amber"},
+    {"id":"c6","ar":"التهاب القدم / تعفن القدم","en":"Foot rot / foot infection","match":["s12","s13","s1"],"min":2,"urgency":"amber"},
+    {"id":"c7","ar":"حمى اللبن (نقص كالسيوم)","en":"Milk fever (hypocalcaemia)","match":["s16","s26","s17"],"min":1,"urgency":"red"},
+    {"id":"c8","ar":"كيتوزيس (نقص طاقة)","en":"Ketosis","match":["s2","s24","s3","s25"],"min":2,"urgency":"amber"},
+    {"id":"c9","ar":"إجهاد حراري","en":"Heat stress","match":["s25","s4","s3","s2"],"min":2,"urgency":"amber"},
+    {"id":"c10","ar":"عدوى تناسلية بعد الولادة","en":"Post-partum reproductive infection","match":["s21","s1","s2","s20"],"min":2,"urgency":"red"},
+    {"id":"c11","ar":"التهاب ملتحمة / قرنية العين","en":"Conjunctivitis / keratitis","match":["s22","s6"],"min":1,"urgency":"green"}
+  ],
+  "firstaid": {
+    "red": [
+      "اتصل بالطبيب البيطري فورًا وابعتله الأعراض اللي اخترتها من الشاشة.",
+      "افصل الحيوان في مكان هادي وجاف، وسيب له ميه نضيفة.",
+      "متعملش أي حقن ولا أدوية من غير استشارة - خصوصًا لو فيه إسهال أو تقيؤ.",
+      "متنقلش الحيوان ولا تبيعه قبل ما الطبيب يشوفه."
+    ],
+    "amber": [
+      "راقب الحيوان كل 6-8 ساعات وسجّل الحرارة.",
+      "اعرضه على الطبيب البيطري في أقرب زيارة أو خلال 24-48 ساعة.",
+      "وفّر ميه نضيفة وظل، وافصل العلف المركز لو فيه إسهال.",
+      "لو الحالة ساءت، اعتبرها حمراء فورًا."
+    ],
+    "green": [
+      "راقب لمدة 24 ساعة وسجّل أي تغير.",
+      "اتأكد من الميه والعلف والتهوية.",
+      "لو ظهرت أعراض تانية، راجع الأداة تاني."
+    ]
+  }
+}
