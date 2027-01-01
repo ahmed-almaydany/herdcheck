@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رفيق الحقل — HerdCheck</title>
+<meta name="description" content="فرز سريع لأعراض الماشية يعمل بدون إنترنت">
+<meta name="theme-color" content="#0d1412">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>رفيق الحقل <span style="color:var(--muted);font-weight:400;font-size:.8rem">HerdCheck</span></h1>
+  <div class="sub">فرز سريع لأعراض الماشية — يعمل بدون إنترنت</div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-triage" class="active" role="tab">الأعراض</button>
+    <button id="tab-withdraw" role="tab">فترة السحب</button>
+    <button id="tab-log" role="tab">سجل الحالات</button>
+  </div>
+
+  <section id="view-triage">
+    <div id="symptom-list"></div>
+    <div id="triage-result"></div>
+  </section>
+
+  <section id="view-withdraw" hidden>
+    <label class="field">اسم الدواء (من العلبة)
+      <input id="w-drug" type="text" placeholder="مثال: أوكسي تتراسيكلين" autocomplete="off">
+    </label>
+    <label class="field">آخر يوم علاج
+      <input id="w-end" type="date">
+    </label>
+    <label class="field">فترة السحب للبن (أيام) — اقرأها من نشرة الدواء
+      <input id="w-milk" type="number" min="0" max="90" value="0">
+    </label>
+    <label class="field">فترة السحب للحوم (أيام) — اقرأها من نشرة الدواء
+      <input id="w-meat" type="number" min="0" max="180" value="0">
+    </label>
+    <div id="withdraw-out" class="out" hidden></div>
+    <p class="warn">الأداة مش بتخمّن أرقام الأدوية. الأرقام بتتكتب من نشرة الشركة المصنّعة، والأداة بتحسب التاريخ الآمن وبتنبهك لو النهاردة قبل الميعاد.</p>
+  </section>
+
+  <section id="view-log" hidden>
+    <div id="log-list"></div>
+    <p class="warn">الحالات بتتسجل على الجهاز نفسه (localStorage). مفيش أي بيانات بتطلع على الإنترنت.</p>
+  </section>
+
+  <p class="warn" id="disclaimer"></p>
+</main>
+
+<div class="bar">
+  <button class="ghost" id="btn-reset">مسح</button>
+  <button class="primary" id="btn-run">اعرض النتيجة</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
