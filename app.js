@@ -16,7 +16,7 @@
   function el(id) { return document.getElementById(id); }
 
   function load() {
-    return fetch('data/triage.json').then(function (r) { return r.json(); });
+    return fetch('data/data/triage.json').then(function (r) { return r.json(); });
   }
 
   function renderSymptoms() {
